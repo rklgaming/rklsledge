@@ -213,8 +213,8 @@
 
     // ------------------------------------------------------------------ 7 install
     const STEPS = [
-        ['Download and unzip', 'From your Tebex / Keymaster downloads. You get <code>rklfrostpeak_map</code>, <code>rklfrostpeak</code>, the optional <code>rklfrostpeak_xmas</code> and the optional <code>minimap_kit</code>.'],
-        ['Copy the two folders', '<code>rklfrostpeak_map</code> into your maps folder (for example <code>resources/[maps]</code>), <code>rklfrostpeak</code> into your scripts folder.'],
+        ['Download and unzip', 'From your Tebex / Keymaster downloads. You get <code>rklfrostpeak_map</code> (with the Christmas plaza), <code>rklfrostpeak</code> and the optional <code>minimap_kit</code>.'],
+        ['Copy the two folders', '<code>rklfrostpeak_map</code> into your maps folder (for example <code>resources/[maps]</code>), <code>rklfrostpeak</code> into your scripts folder. Coming from 1.5.0 or older: delete the old <code>rklfrostpeak_xmas</code> folder - the plaza is in the map now.'],
         ['OneSync on, game build 3258 or newer', 'The park spawns its sleds on the server (OneSync) and uses the game\'s veto karts under the sleds (game build 3258+, <code>sv_enforceGameBuild 3258</code>).'],
         ['Add the lines to server.cfg', 'The map first, then the script - use the box on the right.'],
         ['Database: nothing to do', 'With oxmysql the tables are made on the first start (<code>sql/install.sql</code> holds the same, if you prefer). Without oxmysql records are kept in the server\'s own storage.'],
@@ -234,14 +234,13 @@
     $('#instList').addEventListener('change', e => { const c = e.target.closest('input[data-i]'); if (!c) return; ticks[c.dataset.i] = c.checked;
         try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (er) { /* private mode */ } drawInstall(); });
     drawInstall();
-    const OPTS = [['xmas', 'Christmas plaza in the yard (needs the rklxmasmodels pack)', false], ['ace', 'Admin rights for group.admin (ACE)', true], ['build', 'Set the game build (3258)', false]];
+    const OPTS = [['ace', 'Admin rights for group.admin (ACE)', true], ['build', 'Set the game build (3258)', false]];
     $('#cfgOpts').innerHTML = OPTS.map(o => `<label><input type="checkbox" data-o="${o[0]}" ${o[2] ? 'checked' : ''}> ${esc(o[1])}</label>`).join('');
     function drawCfg() {
         const on = k => $(`#cfgOpts input[data-o="${k}"]`).checked;
         const L = ['# Frostpeak Sled Park (OneSync must be on)'];
         if (on('build')) L.push('sv_enforceGameBuild 3258');
         L.push('ensure rklfrostpeak_map');
-        if (on('xmas')) { L.push('ensure rklxmasmodels'); L.push('ensure rklfrostpeak_xmas'); }
         L.push('ensure rklfrostpeak');
         if (on('ace')) L.push('add_ace group.admin rklfrostpeak.admin allow');
         $('#cfgOut').textContent = L.join('\n');
@@ -329,6 +328,7 @@
         ['I cannot join a race', ['Only one fun race lobby can be open at a time; a tournament closes it.', 'A race is ridden on one gear type - pick the same type (sleds, snowboards or skates) as the race.', 'Lobbies close when the race starts; wait for the next one or ride free play.']],
         ['I cannot get into the cable car', ['Walk to a car that stands at the station with the doors open and press E at the door.', 'Each car has 6 seats; doors close 3 s before it leaves.', 'On a sled at the base station: press E to hand the sled back first.']],
         ['Someone died on the course', ['After 5 s they stand at the summit start again, revived through your death script (or the park\'s own revive). Their inventory is kept.', 'Deaths in the yard, at the rink or on foot at the base station are your server\'s normal deaths.']],
+        ['The Christmas plaza shows twice', ['Since 1.6.0 the plaza is part of <code>rklfrostpeak_map</code>.', 'Delete the old <code>rklfrostpeak_xmas</code> folder and its <code>ensure</code> line, then restart the server.', 'While it still runs, the server console prints a warning from rklfrostpeak.']],
         ['Another map overlaps the park', ['The island sits in the sea off the west coast: X -3420 to -2460, Y -1010 to 220.', 'Any other map in that patch of sea will overlap - only one can be there.']]];
     function showFix(i) {
         $('#fixList').querySelectorAll('button').forEach((b, j) => b.classList.toggle('is-on', j === i));

@@ -1,6 +1,6 @@
 /* Frostpeak Sled Park guide - generated data (numbers from the script's settings, pictures list). */
 window.FP = {
- "version": "1.5.0",
+ "version": "1.6.0",
  "tebex": "",
  "course": {
   "length": 2749,
@@ -149,45 +149,45 @@ window.FP = {
  "modes": {
   "event": [
    {
-    "id": "race",
     "desc": "First down the mountain wins.",
+    "id": "race",
     "label": "Classic Race"
    },
    {
-    "id": "elim",
     "desc": "At every knockout gate the last racer is out.",
+    "id": "elim",
     "label": "Elimination"
    },
    {
-    "id": "tricks",
     "desc": "Trick points + a finish bonus by place. Highest score wins.",
+    "id": "tricks",
     "label": "Trick Attack"
    },
    {
-    "id": "scrolls",
     "desc": "Collect glowing snowflakes on the run. Snowflakes + place bonus.",
+    "id": "scrolls",
     "label": "Snowflake Hunt"
    }
   ],
   "solo": [
    {
-    "id": "trial",
     "desc": "Beat your best time.",
+    "id": "trial",
     "label": "Time Trial"
    },
    {
-    "id": "tricks",
     "desc": "Score as many trick points as you can on one run.",
+    "id": "tricks",
     "label": "Trick Attack"
    },
    {
-    "id": "scrolls",
     "desc": "Collect every snowflake - most snowflakes, then fastest.",
+    "id": "scrolls",
     "label": "Snowflake Hunt"
    },
    {
-    "id": "practice",
     "desc": "No records, no timer. Respawn at any checkpoint.",
+    "id": "practice",
     "label": "Practice"
    }
   ]
@@ -227,7 +227,7 @@ window.FP = {
    "x": -3072,
    "y": -230,
    "z": 31,
-   "text": "Lobby board, rental counter with the display sleds, results board, grandstand and the big screen.",
+   "text": "Lobby board, rental counter with the display sleds, results board, grandstand, the big screen and the Christmas plaza.",
    "at": [
     37.31,
     37.72
@@ -626,6 +626,11 @@ window.FP = {
   }
  },
  "changelog": [
+  {
+   "v": "1.6.0",
+   "d": "2026-12-04",
+   "html": "<p>The Christmas plaza is part of the map now: no extra pack and no extra resource.</p><ul><li><b>Christmas plaza included.</b> The plaza in the resort yard - the big tree, market stalls, gazebo, gifts, snowmen, Santa's lodge, string lights and more, 61 props - now comes inside <code>rklfrostpeak_map</code> with its own models and textures (<code>fp_xmas_*</code>). The separate <code>rklfrostpeak_xmas</code> resource and the <code>rklxmasmodels</code> pack it needed are gone. Every prop stands exactly where it stood before.</li><li><b>Updating from 1.5.0 or older:</b> replace <code>rklfrostpeak_map</code> and <code>rklfrostpeak</code> (keep <code>rklfrostpeak/data/</code>), then <b>delete the <code>rklfrostpeak_xmas</code> folder</b> and its <code>ensure</code> line - otherwise every plaza prop shows twice. While <code>rklfrostpeak_xmas</code> still runs, the server console says so. Restart the whole server: the map changed.</li><li>The map resource grows from about 36 MB to about 72 MB (the plaza's models and textures).</li></ul>"
+  },
   {
    "v": "1.5.0",
    "d": "2026-12-04",

@@ -2,7 +2,7 @@
 
 The guide for **Frostpeak Sled Park**, a FiveM map and script: a snow island off the west coast of Los Santos, joined to the
 Great Ocean Highway by a 463 m bridge, with a 2.75 km sled run, two loops and three jumps, sleds, snowboards and ice skates,
-a cable car, races, tournaments, a big screen and fireworks.
+a cable car, a Christmas plaza, races, tournaments, a big screen and fireworks.
 
 **Open the interactive guide:** https://rklgaming.github.io/rklsledge/
 
@@ -30,7 +30,10 @@ The map and script are sold on Tebex.
 
 When you update, never overwrite `rklfrostpeak/data/` - it holds your live settings, places and firework shows.
 
-The full steps, the optional Christmas plaza and the framework notes are in the guide.
+The Christmas plaza in the resort yard is part of the map. Coming from 1.5.0 or older, delete the old
+`rklfrostpeak_xmas` folder - otherwise the plaza shows twice.
+
+The full steps and the framework notes are in the guide.
 
 ## Credits
 
