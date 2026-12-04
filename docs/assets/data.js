@@ -1,6 +1,6 @@
 /* Frostpeak Sled Park guide - generated data (numbers from the script's settings, pictures list). */
 window.FP = {
- "version": "1.6.1",
+ "version": "1.6.2",
  "tebex": "",
  "course": {
   "length": 2749,
@@ -147,48 +147,48 @@ window.FP = {
   }
  ],
  "modes": {
-  "solo": [
-   {
-    "label": "Time Trial",
-    "id": "trial",
-    "desc": "Beat your best time."
-   },
-   {
-    "label": "Trick Attack",
-    "id": "tricks",
-    "desc": "Score as many trick points as you can on one run."
-   },
-   {
-    "label": "Snowflake Hunt",
-    "id": "scrolls",
-    "desc": "Collect every snowflake - most snowflakes, then fastest."
-   },
-   {
-    "label": "Practice",
-    "id": "practice",
-    "desc": "No records, no timer. Respawn at any checkpoint."
-   }
-  ],
   "event": [
    {
-    "label": "Classic Race",
     "id": "race",
-    "desc": "First down the mountain wins."
+    "desc": "First down the mountain wins.",
+    "label": "Classic Race"
    },
    {
-    "label": "Elimination",
     "id": "elim",
-    "desc": "At every knockout gate the last racer is out."
+    "desc": "At every knockout gate the last racer is out.",
+    "label": "Elimination"
    },
    {
-    "label": "Trick Attack",
     "id": "tricks",
-    "desc": "Trick points + a finish bonus by place. Highest score wins."
+    "desc": "Trick points + a finish bonus by place. Highest score wins.",
+    "label": "Trick Attack"
    },
    {
-    "label": "Snowflake Hunt",
     "id": "scrolls",
-    "desc": "Collect glowing snowflakes on the run. Snowflakes + place bonus."
+    "desc": "Collect glowing snowflakes on the run. Snowflakes + place bonus.",
+    "label": "Snowflake Hunt"
+   }
+  ],
+  "solo": [
+   {
+    "id": "trial",
+    "desc": "Beat your best time.",
+    "label": "Time Trial"
+   },
+   {
+    "id": "tricks",
+    "desc": "Score as many trick points as you can on one run.",
+    "label": "Trick Attack"
+   },
+   {
+    "id": "scrolls",
+    "desc": "Collect every snowflake - most snowflakes, then fastest.",
+    "label": "Snowflake Hunt"
+   },
+   {
+    "id": "practice",
+    "desc": "No records, no timer. Respawn at any checkpoint.",
+    "label": "Practice"
    }
   ]
  },
@@ -626,6 +626,11 @@ window.FP = {
   }
  },
  "changelog": [
+  {
+   "v": "1.6.2",
+   "d": "2026-12-04",
+   "html": "<p>Script only (the map stays 1.6.1): restart the resource, or the server.</p><ul><li><b>Skates and boards on top of the ice / snow.</b> On the rink the blades went into the ice: its ice has no collision, so the hidden kart rides on the snow under it. Your own board / skates now fit themselves onto what you see (<code>Config.KartRaise.Fit</code>): every 0.75 s on the ground, the lowest point of the board's base or of the blades is put on the surface under it - the ice top on the rink, else the snow or track. It replaces the 1.6.1 soft-snow cm for your own kart and works for every clip height. A <code>/sledfit</code> raise set by hand turns it off for that gear.</li><li><b>No more shaking at the rink boards.</b> The hidden kart is longer than the soft line allowed for: facing the boards its nose rammed them, and a skater holding W was bounced off and pushed in again every frame. The soft line now keeps the whole kart off the boards at its heading (<code>Config.Rink.BoardX</code>, <code>BoardY</code>, <code>BoardR</code>, <code>BoardGap</code>), the round corners hold too, and a push slower than <code>Config.Rink.StopBelow</code> (3 m/s) just stops at the boards; faster hits still bounce.</li><li><b>The rider no longer sits down mid-jump.</b> A riding clip the game knocks off (a hit, a hard landing) left the rider sitting in the kart's seat until the next clip change. It comes back after <code>Config.RidePose.GuardMs</code> (120 ms).</li></ul>"
+  },
   {
    "v": "1.6.1",
    "d": "2026-12-04",
