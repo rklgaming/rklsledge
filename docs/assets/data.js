@@ -1,6 +1,6 @@
 /* Frostpeak Sled Park guide - generated data (numbers from the script's settings, pictures list). */
 window.FP = {
- "version": "1.6.0",
+ "version": "1.6.1",
  "tebex": "",
  "course": {
   "length": 2749,
@@ -147,48 +147,48 @@ window.FP = {
   }
  ],
  "modes": {
-  "event": [
-   {
-    "desc": "First down the mountain wins.",
-    "id": "race",
-    "label": "Classic Race"
-   },
-   {
-    "desc": "At every knockout gate the last racer is out.",
-    "id": "elim",
-    "label": "Elimination"
-   },
-   {
-    "desc": "Trick points + a finish bonus by place. Highest score wins.",
-    "id": "tricks",
-    "label": "Trick Attack"
-   },
-   {
-    "desc": "Collect glowing snowflakes on the run. Snowflakes + place bonus.",
-    "id": "scrolls",
-    "label": "Snowflake Hunt"
-   }
-  ],
   "solo": [
    {
-    "desc": "Beat your best time.",
+    "label": "Time Trial",
     "id": "trial",
-    "label": "Time Trial"
+    "desc": "Beat your best time."
    },
    {
-    "desc": "Score as many trick points as you can on one run.",
+    "label": "Trick Attack",
     "id": "tricks",
-    "label": "Trick Attack"
+    "desc": "Score as many trick points as you can on one run."
    },
    {
-    "desc": "Collect every snowflake - most snowflakes, then fastest.",
+    "label": "Snowflake Hunt",
     "id": "scrolls",
-    "label": "Snowflake Hunt"
+    "desc": "Collect every snowflake - most snowflakes, then fastest."
    },
    {
-    "desc": "No records, no timer. Respawn at any checkpoint.",
+    "label": "Practice",
     "id": "practice",
-    "label": "Practice"
+    "desc": "No records, no timer. Respawn at any checkpoint."
+   }
+  ],
+  "event": [
+   {
+    "label": "Classic Race",
+    "id": "race",
+    "desc": "First down the mountain wins."
+   },
+   {
+    "label": "Elimination",
+    "id": "elim",
+    "desc": "At every knockout gate the last racer is out."
+   },
+   {
+    "label": "Trick Attack",
+    "id": "tricks",
+    "desc": "Trick points + a finish bonus by place. Highest score wins."
+   },
+   {
+    "label": "Snowflake Hunt",
+    "id": "scrolls",
+    "desc": "Collect glowing snowflakes on the run. Snowflakes + place bonus."
    }
   ]
  },
@@ -626,6 +626,11 @@ window.FP = {
   }
  },
  "changelog": [
+  {
+   "v": "1.6.1",
+   "d": "2026-12-04",
+   "html": "<ul><li><b>Fireworks text of any length.</b> The written dots were game markers, and the game draws only so many markers in one frame - shared with every other script on the server - so a long word like CHRISTMAS (136 dots) lost its last letters. The dots are now soft glows drawn on the screen: two full lines of 16 letters are written whole, also while the previous text is still fading. <code>Config.Fireworks.Written.Draw = 'marker'</code> brings the old spheres back.</li><li><b>Off the course = back on the track.</b> On a run, landing on the snow outside the walls (a jump or trick that cleared the wall) used to let you ride on - only 22 m from the line counted. Now you are put back on the track after 0.7 s, behind where you went off or after the jump you failed (<code>Config.Respawn.OutsideLane</code>, <code>OutsideMargin</code>, <code>OutsideMs</code>).</li><li><b>Board on top of the snow.</b> The snow beside the track is soft and the game let the kart's wheels sink into it, so a ridden board went under the snow. A board / skates kart now rides 10 cm higher while it touches soft snow (<code>Config.KartRaise.SoftSnow</code>); on the track itself nothing changes.</li><li><b>Real fire.</b> The yard brazier and the summit fire pit burn with the game's own fire and a warm flickering light (<code>Config.Fires</code>), lit for players within 90 m. Their modelled flames are gone from the map; the fire pit has charred logs on its ember bed.</li></ul><p>Map <code>rklfrostpeak_map</code> 1.6.1 (replace it too, then restart the whole server):</p><ul><li><b>Grandstand.</b> A centre aisle with half steps up the rows, solid seats, no banner hidden behind the posts, the side screens clear of the posts, no flickering faces, the footing under the snow and the roof's collision fitted.</li><li><b>Summit shop.</b> The lodge at the summit is now a ski &amp; sled shop: a counter with a register, a helmet / goggle / glove / beanie wall, jacket racks, a board and sled wall, a boot shelf, a centre table and a sled podium, with signs and price tags. The bench that stood in the doorway is gone; every display is reached by a path at least 1.2 m wide. The shop's inside loads within 70 m (<code>fp_lodge_shop</code>, its own textures).</li></ul>"
+  },
   {
    "v": "1.6.0",
    "d": "2026-12-04",
