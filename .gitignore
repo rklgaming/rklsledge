@@ -1,0 +1,25 @@
+# This repository holds the guide only - never the map or the script.
+rklfrostpeak/
+rklfrostpeak_map/
+rklfrostpeak_xmas/
+minimap_kit/
+stream/
+*.lua
+*.ytd
+*.ydr
+*.ydd
+*.yft
+*.ytyp
+*.ymap
+*.ybn
+*.ycd
+*.ypt
+*.rpf
+*.sql
+*.zip
+*.rar
+*.7z
+fxmanifest.*
+__resource.*
+Thumbs.db
+desktop.ini

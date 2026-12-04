@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 80">
+  <!-- Frostpeak Sled Park logo for dark backgrounds: peak glyph + FROSTPEAK wordmark (system font) + SLED PARK (own design) -->
+  <g transform="translate(0 13) scale(1.2)">
+    <polygon points="26,42 43,13 60,42" fill="#1F7FCC"/>
+    <polygon points="43,13 48.6,22.6 45.7,21.2 43.1,23.6 40.4,21.5 37.5,22.4" fill="#FFFFFF" opacity="0.92"/>
+    <polygon points="4,42 24,4 44,42" fill="#3FA9F5"/>
+    <polygon points="24,4 32.2,19.6 28.4,17.3 24.5,21.4 20.3,17.2 15.9,19.4" fill="#FFFFFF"/>
+  </g>
+  <text x="90" y="47" textLength="236" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF"
+        font-family="'Segoe UI', Arial, sans-serif" font-size="40" font-weight="800">FROSTPEAK</text>
+  <text x="91" y="69" textLength="234" lengthAdjust="spacing" fill="#3FA9F5"
+        font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700">SLED PARK</text>
+</svg>

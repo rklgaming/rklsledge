@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frostpeak Sled Park - guide</title>
+<meta name="description" content="Frostpeak Sled Park for FiveM: a snow island with a 2.75 km sled run, two loops, three jumps, sleds, snowboards and ice skates, a cable car, races, tournaments and fireworks. The guide.">
+<link rel="icon" href="assets/peak.svg">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img class="top__logo" src="assets/logo-white.svg" alt="Frostpeak Sled Park">
+    <span class="ver" id="ver">v</span>
+    <nav id="nav">
+      <a href="#map">The park</a><a href="#gear">Ride</a><a href="#modes">Modes</a><a href="#keys">Keys</a>
+      <a href="#lift">Cable car</a><a href="#screens">Screens</a><a href="#install">Install</a><a href="#admin">Admins</a>
+      <a href="#commands">Commands</a><a href="#fix">Fix it</a><a href="#log">Changes</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero__kicker">FiveM map + script</div>
+      <h1>Frostpeak<span>Sled Park</span></h1>
+      <p class="hero__lead">A snow island off the west coast of Los Santos, joined to the Great Ocean Highway by a 463 m bridge.
+        Ride a 2.75 km sled run with two loops and three jumps on <b>sleds, snowboards or ice skates</b>, take the cable car back
+        to the top, race your friends, win tournaments and light up the sky with fireworks.</p>
+      <div class="hero__btns">
+        <a class="btn btn--main" id="buy" href="#" target="_blank" rel="noopener">Get it on Tebex</a>
+        <a class="btn btn--ghost" href="#install">How to install</a>
+      </div>
+    </div>
+    <div class="hero__pic"><img id="heroPic" src="img/ui/sledrun.webp" alt="The Frostpeak menu in game"></div>
+  </div>
+  <svg class="hero__ridge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 L0 92 L120 60 L210 84 L330 30 L430 76 L540 48 L640 88 L760 22 L880 80 L990 54 L1100 92 L1210 40 L1320 78 L1440 58 L1440 150 Z" fill="#1F4F86" opacity="0.55"/>
+    <path d="M0 150 L0 118 C160 96 260 126 420 104 C580 82 700 122 880 102 C1050 84 1180 120 1300 100 C1370 90 1410 98 1440 96 L1440 150 Z" fill="#F4F8FC"/>
+  </svg>
+</section>
+
+<div class="wrap">
+  <div class="facts" id="facts"></div>
+</div>
+
+<!-- 1 the park -->
+<section class="sec" id="map">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">1</div><div><h2>The park</h2>
+      <p class="sec__lead">Everything is on one island: drive over the bridge, park, walk through the gate into the resort yard and take the
+        cable car to the summit. Click a pin to see what is there and copy its coordinates.</p></div></div>
+    <div class="mapbox">
+      <div>
+        <div class="map" id="mapBox"><img src="img/map.webp" alt="Map of the Frostpeak island"><div class="map__label">Mainland - Great Ocean Highway</div></div>
+        <div class="legend"><span><i style="background:#D6343C"></i>the sled run</span><span><i style="background:#14203A"></i>cable car</span>
+          <span><i style="background:#96A0B0"></i>access bridge</span></div>
+      </div>
+      <div class="sheet sheet--pad placeinfo" id="placeInfo"></div>
+    </div>
+    <div class="grid3" id="world" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<!-- 2 gear -->
+<section class="sec" id="gear">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">2</div><div><h2>Pick your ride</h2>
+      <p class="sec__lead">Every mode can be played on three types of gear, five sets of each. Inside a type every set rides the same, so
+        races stay fair - pick the one you like the look of. Records and the leaderboard are kept per type.</p></div></div>
+    <div class="chips" id="gearTabs"></div>
+    <div class="gear" id="gearCards"></div>
+    <div class="feel" id="gearFeel"></div>
+  </div>
+</section>
+
+<!-- 3 modes -->
+<section class="sec" id="modes">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">3</div><div><h2>Ways to play</h2>
+      <p class="sec__lead">Open the Frostpeak menu at a lobby board in the yard or at the summit (walk up, press <b>E</b>), at a display sled,
+        or with <code>/sled</code> nearby. Pick a ticket.</p></div></div>
+    <div class="tickets" id="tickets"></div>
+    <div class="sheet sheet--pad modepanel" id="modePanel"></div>
+  </div>
+</section>
+
+<!-- 4 keys -->
+<section class="sec" id="keys">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">4</div><div><h2>Keys</h2>
+      <p class="sec__lead">Pick your gear, then click a key. Every key can be changed in the FiveM key bindings (Settings > Key Bindings > FiveM).</p></div></div>
+    <div class="sheet sheet--pad">
+      <div class="chips" id="keyTabs" style="margin-bottom:16px"></div>
+      <div class="kbd" id="kbd"></div>
+      <div class="keyinfo" id="keyInfo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 cable car + big screen -->
+<section class="sec" id="lift">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">5</div><div><h2>Cable car, big screen, fireworks</h2>
+      <p class="sec__lead" id="liftLead">Two closed gondolas run back and forth between the yard and the summit on one shared schedule - every
+        player sees the same cars in the same place.</p></div></div>
+    <div class="sheet sheet--pad">
+      <div class="cable" id="cable"><svg class="cable__wire" viewBox="0 0 100 104" preserveAspectRatio="none" aria-hidden="true"><line x1="4" y1="40" x2="96" y2="8"/></svg><div class="cable__car" id="cableCar"></div>
+        <span class="cable__stn" style="left:2%">Yard</span><span class="cable__stn" style="right:2%;bottom:auto;top:28px">Summit</span></div>
+      <div class="steps" id="liftSteps"></div>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="sheet sheet--pad"><h3>The big screen</h3>
+        <p>A 12 m LED wall on the yard plaza. During a race it shows the live standings, the race clock and every racer on a map of
+          the course; otherwise the riders out on free runs, race sign-ups and the next tournament.</p>
+        <p>Stand in front of it and press <b>E</b> to <b>watch a rider</b> through their camera - racers first, then free riders.
+          <b>Left / Right</b> switch rider, <b>Backspace</b> stops. It stops by itself when you walk away or your own race starts.</p></div>
+      <div class="sheet sheet--pad"><h3>Fireworks</h3>
+        <p>Confetti over the start gate at every race start, fireworks over the finish line for the winner and the finishers, and on
+          free-run finishes. Admins place firework boxes in the park, fire shows in game, write words in the sky letter by letter
+          and make their own shows in an editor with a live preview. Up to 8 timed shows a day (Happy New Year at midnight is ready).</p>
+        <p class="muted small">Everyone nearby sees the same show at the same moment. The fireworks use the game's own firework effects.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 screens -->
+<section class="sec" id="screens">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">6</div><div><h2>What players see</h2>
+      <p class="sec__lead">The script draws every menu, sign and notice itself - no extra menu or target script needed. Click a picture to see it big.</p></div></div>
+    <div class="chips" id="shotTabs" style="margin-bottom:16px"></div>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
+
+<!-- 7 install -->
+<section class="sec" id="install">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">7</div><div><h2>Install</h2>
+      <p class="sec__lead">About five minutes. Tick the steps as you go - this page remembers your ticks.</p></div></div>
+    <div class="grid2">
+      <div><div class="progress"><i id="instBar"></i></div><ul class="check" id="instList"></ul></div>
+      <div>
+        <div class="sheet sheet--pad"><h3>Your server.cfg lines</h3>
+          <div class="opts" id="cfgOpts"></div>
+          <pre class="cfg" id="cfgOut"></pre>
+          <div style="margin-top:10px"><button class="copy" data-copy="cfgOut">Copy</button></div>
+        </div>
+        <div class="sheet sheet--pad" style="margin-top:18px"><h3>What you need</h3>
+          <table class="t" id="needs"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 admins -->
+<section class="sec" id="admin">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">8</div><div><h2>For admins</h2>
+      <p class="sec__lead">Run the park from <code>/sledadmin</code>: start and stop races, open tournaments, set the schedule, change the
+        rules, move things in the park and fire fireworks. Changes save for everyone at once.</p></div></div>
+    <div class="grid2">
+      <div class="sheet sheet--pad"><h3>Who counts as an admin?</h3>
+        <p class="muted small">Pick your framework.</p>
+        <div class="chips" id="fwTabs"></div>
+        <div class="adminrules" id="fwRules"></div>
+        <p class="small" style="margin-top:12px">Not sure? Type <code>/sledadmincheck</code> in game - it lists every rule and what it says for you.</p>
+      </div>
+      <div class="sheet sheet--pad"><h3>The admin panel</h3>
+        <div class="chips" id="adminTabs"></div>
+        <p id="adminText" style="margin-top:12px"></p>
+        <button class="shot" id="adminShot" style="margin-top:8px;width:100%"><img alt=""></button>
+      </div>
+    </div>
+    <div class="sheet sheet--pad" style="margin-top:22px"><h3>Place mode</h3>
+      <p>In <b>Places</b>, <b>Move</b> or <b>Add</b> closes the panel and a see-through preview follows where you look:</p>
+      <table class="t" id="placeKeys"></table></div>
+  </div>
+</section>
+
+<!-- 9 commands -->
+<section class="sec" id="commands">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">9</div><div><h2>Commands</h2>
+      <p class="sec__lead">Players hardly need any - the boards in the park open everything. Type to search.</p></div></div>
+    <div class="sheet sheet--pad">
+      <input class="search" id="cmdSearch" placeholder="Search a command or what you want to do...">
+      <table class="t" id="cmdTable"></table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 fix it -->
+<section class="sec" id="fix">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">10</div><div><h2>Something wrong?</h2>
+      <p class="sec__lead">Pick what you see.</p></div></div>
+    <div class="fix"><div class="fixlist" id="fixList"></div><div class="sheet sheet--pad fixans" id="fixAns"></div></div>
+  </div>
+</section>
+
+<!-- 11 changelog -->
+<section class="sec" id="log">
+  <div class="wrap">
+    <div class="sec__head"><div class="sec__num">11</div><div><h2>What changed</h2>
+      <p class="sec__lead">Every version, newest first. When you update, keep your <code>rklfrostpeak/data</code> folder.</p></div></div>
+    <div class="logs" id="logs"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-white.svg" alt="Frostpeak Sled Park">
+    <p class="small">This page is the guide only. The map and script are sold on Tebex. Every model, texture and picture of
+      Frostpeak was made for it.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden><div><img alt=""><p></p></div></div>
+<script src="assets/data.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>
