@@ -1,7 +1,7 @@
 /* Frostpeak Sled Park guide - generated data (numbers from the script's settings, pictures list). */
 window.FP = {
  "version": "1.6.2",
- "tebex": "",
+ "tebex": "https://rkscripts.tebex.io/package/7856702",
  "course": {
   "length": 2749,
   "loops": [

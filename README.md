@@ -6,6 +6,8 @@ a cable car, a Christmas plaza, races, tournaments, a big screen and fireworks.
 
 **Open the interactive guide:** https://rklgaming.github.io/rklsledge/
 
+**Get it on Tebex:** https://rkscripts.tebex.io/package/7856702
+
 **Watch the video:** https://youtu.be/AUFrW2J8tR0
 
 [![Frostpeak Sled Park for FiveM - sleds, snowboards, races & fireworks](https://i.ytimg.com/vi/AUFrW2J8tR0/hqdefault.jpg)](https://youtu.be/AUFrW2J8tR0)
@@ -16,7 +18,7 @@ generator, the admin rules, every command, a fix-it helper and the change list.
 ## What is in this repository
 
 Only the guide: the page in `docs/`, its pictures and this README. **No part of the map or the script is here.**
-The map and script are sold on Tebex.
+The map and script are sold on Tebex: https://rkscripts.tebex.io/package/7856702
 
 ## Quick install
 
