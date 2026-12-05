@@ -1,6 +1,6 @@
 /* Frostpeak Sled Park guide - generated data (numbers from the script's settings, pictures list). */
 window.FP = {
- "version": "1.6.2",
+ "version": "1.6.4",
  "tebex": "https://rkscripts.tebex.io/package/7856702",
  "course": {
   "length": 2749,
@@ -149,46 +149,46 @@ window.FP = {
  "modes": {
   "event": [
    {
-    "id": "race",
+    "label": "Classic Race",
     "desc": "First down the mountain wins.",
-    "label": "Classic Race"
+    "id": "race"
    },
    {
-    "id": "elim",
+    "label": "Elimination",
     "desc": "At every knockout gate the last racer is out.",
-    "label": "Elimination"
+    "id": "elim"
    },
    {
-    "id": "tricks",
+    "label": "Trick Attack",
     "desc": "Trick points + a finish bonus by place. Highest score wins.",
-    "label": "Trick Attack"
+    "id": "tricks"
    },
    {
-    "id": "scrolls",
+    "label": "Snowflake Hunt",
     "desc": "Collect glowing snowflakes on the run. Snowflakes + place bonus.",
-    "label": "Snowflake Hunt"
+    "id": "scrolls"
    }
   ],
   "solo": [
    {
-    "id": "trial",
+    "label": "Time Trial",
     "desc": "Beat your best time.",
-    "label": "Time Trial"
+    "id": "trial"
    },
    {
-    "id": "tricks",
+    "label": "Trick Attack",
     "desc": "Score as many trick points as you can on one run.",
-    "label": "Trick Attack"
+    "id": "tricks"
    },
    {
-    "id": "scrolls",
+    "label": "Snowflake Hunt",
     "desc": "Collect every snowflake - most snowflakes, then fastest.",
-    "label": "Snowflake Hunt"
+    "id": "scrolls"
    },
    {
-    "id": "practice",
+    "label": "Practice",
     "desc": "No records, no timer. Respawn at any checkpoint.",
-    "label": "Practice"
+    "id": "practice"
    }
   ]
  },
@@ -626,6 +626,16 @@ window.FP = {
   }
  },
  "changelog": [
+  {
+   "v": "1.6.4",
+   "d": "2026-12-05",
+   "html": "<p>Script and map: update <b>both</b> <code>rklfrostpeak</code> and <code>rklfrostpeak_map</code> (rklfrostpeak_map 1.6.4: new board and skate clips), then restart the server.</p><ul><li><b>Boards no longer sink into the snow, rumble or shake.</b> The 1.6.2 fit raised the hidden kart with bigger tyre colliders, but the kart settled back the moment it moved (at the start the board sat on the snow, at GO it dropped about 4 cm into it), so the fit kept blowing the tyres up - up to 40 cm - and the kart rumbled and shook on them. <code>Config.KartRaise</code> is now off by default (<code>Enabled = false</code>); the tyres stay the kart's own.</li><li><b>The rider's height keeps the gear on the snow</b> (<code>Config.GroundFit</code>): your own board / skates are fitted by the rider's clip height instead - the clip moves the rider and the gear on the foot. On the ground the lowest point of the board's base or the blades is read against the snow (the ice top on the rink); under by more than <code>Under</code> cm the next clip up plays (up to <code>MaxSteps</code> at once), above by more than <code>Over</code> cm one clip down. The new height goes on at the same point of the clip, so the rider does not jump. Not in the air, in a trick, or on the start pad.</li><li><b>5 cm clip heights.</b> The board and skate clips came in 10 cm steps: 70 rode 4 cm under the snow, 80 floated 6 cm. rklfrostpeak_map 1.6.4 adds 55, 65, 75, 85 and 95 (<code>ride_p75</code>, ...) to every board and skate clip, and the five boards now ride at <code>lift = 75</code>. With an older map the script falls back to the 10 cm heights (75 plays 80).</li><li><b>No kart flash when you get on.</b> The kart is hidden at once when you board (<code>Sleds.HideNow</code>), not on the next 0.75 s scan.</li><li><b>No sitting for a moment.</b> A knocked-off riding clip comes back after <code>Config.RidePose.GuardMs</code> = 40 ms (was 120).</li></ul>"
+  },
+  {
+   "v": "1.6.3",
+   "d": "2026-12-05",
+   "html": "<p>No gameplay change. For the sale copy under Cfx asset escrow, <code>fxmanifest.lua</code> now lists the files that stay open: <code>config/config.lua</code>, <code>locale/en.lua</code> and <code>server/bridge.lua</code> (frameworks, admin check, rewards). The README has a new \"Open (editable) files\" part.</p>"
+  },
   {
    "v": "1.6.2",
    "d": "2026-12-04",
