@@ -6,6 +6,10 @@ a cable car, a Christmas plaza, races, tournaments, a big screen and fireworks.
 
 **Open the interactive guide:** https://rklgaming.github.io/rklsledge/
 
+**Watch the video:** https://youtu.be/AUFrW2J8tR0
+
+[![Frostpeak Sled Park for FiveM - sleds, snowboards, races & fireworks](https://i.ytimg.com/vi/AUFrW2J8tR0/hqdefault.jpg)](https://youtu.be/AUFrW2J8tR0)
+
 The guide has the map of the park with coordinates, the gear, the ways to play, the keys, install steps with a `server.cfg`
 generator, the admin rules, every command, a fix-it helper and the change list.
 
